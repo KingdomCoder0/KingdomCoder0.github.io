@@ -1,2 +1,6 @@
-# KingdomCoder0.github.io
-Homepage for developer. Links to other web projects.
+# Homepage for developer. 
+This will be the central place where I can showcase my work by Linking to other web projects.
+
+## Goals
+- Show data for downloads collected from third-party stores
+- Links to Donation pages
