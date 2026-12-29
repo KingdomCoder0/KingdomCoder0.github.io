@@ -20,6 +20,7 @@
 			--text: #e6edf3;
 			--muted: #8b949e;
 			--accent: #58a6ff;
+			--country: #343b46;
 		}
 
 		* {
@@ -33,6 +34,7 @@
 		}
 
 		body {
+			margin: 0;
 			font-family: Arial, sans-serif;
 			background: var(--background);
 			color: var(--text);
@@ -201,6 +203,234 @@
 				padding-top: 75px;
 			}
 		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		.global-section {
+			max-width: 1050px;
+			margin: auto;
+			padding: 70px 24px;
+		}
+
+		.section-heading {
+			text-align: center;
+			margin-bottom: 35px;
+		}
+
+		.section-heading h2 {
+			font-size: 32px;
+			margin-bottom: 10px;
+		}
+
+		.section-heading p {
+			color: var(--muted);
+			max-width: 650px;
+			margin: auto;
+		}
+
+		.stats {
+			display: flex;
+			justify-content: center;
+			margin: 30px 0;
+		}
+
+		.stat {
+			text-align: center;
+		}
+
+		.stat strong {
+			display: block;
+			font-size: 38px;
+			color: var(--accent);
+		}
+
+		.stat span {
+			font-size: 13px;
+			color: var(--muted);
+		}
+
+		.globe-container {
+			position: relative;
+			width: 100%;
+			max-width: 850px;
+			margin: auto;
+			background: radial-gradient(ellipse at center,
+					#172438 0%,
+					#101a2a 45%,
+					var(--background) 75%);
+			border-radius: 16px;
+			overflow: hidden;
+		}
+
+		#globe {
+			display: block;
+			width: 100%;
+			height: auto;
+			cursor: grab;
+			touch-action: pan-y;
+		}
+
+		#globe:active {
+			cursor: grabbing;
+		}
+
+		.sphere {
+			fill: #111c2c;
+			stroke: #33465e;
+			stroke-width: 1.5;
+		}
+
+		.graticule {
+			fill: none;
+			stroke: #29394c;
+			stroke-width: 0.6;
+			opacity: 0.8;
+		}
+
+		.country {
+			fill: var(--country);
+			stroke: #657181;
+			stroke-width: 0.6;
+			transition: fill 0.15s ease;
+			cursor: pointer;
+		}
+
+		.country.has-download {
+			fill: var(--accent);
+			stroke: #8fc1ff;
+		}
+
+		.country:hover {
+			fill: #8fc1ff;
+		}
+
+		.country.selected {
+			fill: #ffffff;
+			stroke: var(--accent);
+			stroke-width: 2;
+		}
+
+		.tooltip {
+			position: absolute;
+			display: none;
+			pointer-events: none;
+			padding: 8px 12px;
+			background: #222c3a;
+			border: 1px solid #46566b;
+			border-radius: 6px;
+			font-size: 13px;
+			z-index: 5;
+			white-space: nowrap;
+		}
+
+		.globe-controls {
+			display: flex;
+			justify-content: center;
+			gap: 12px;
+			margin-top: 15px;
+		}
+
+		.globe-controls button {
+			background: var(--surface);
+			color: var(--text);
+			border: 1px solid var(--border);
+			padding: 9px 16px;
+			border-radius: 6px;
+			cursor: pointer;
+		}
+
+		.globe-controls button:hover {
+			border-color: var(--accent);
+		}
+
+		.legend {
+			display: flex;
+			justify-content: center;
+			flex-wrap: wrap;
+			gap: 25px;
+			margin: 25px 0;
+			color: var(--muted);
+			font-size: 13px;
+		}
+
+		.legend-item {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+		}
+
+		.legend-color {
+			width: 12px;
+			height: 12px;
+			border-radius: 3px;
+		}
+
+		.country-info {
+			background: var(--surface);
+			border: 1px solid var(--border);
+			border-radius: 10px;
+			padding: 20px;
+			margin: 25px auto;
+			max-width: 600px;
+			min-height: 110px;
+		}
+
+		.country-info h3 {
+			margin: 0 0 8px;
+		}
+
+		.country-info p {
+			color: var(--muted);
+			margin: 0;
+			font-size: 14px;
+		}
+
+		.country-list {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			gap: 9px;
+			margin-top: 20px;
+		}
+
+		.country-tag {
+			padding: 6px 12px;
+			border: 1px solid var(--border);
+			background: var(--surface);
+			border-radius: 5px;
+			font-size: 13px;
+			color: var(--text);
+		}
+
+		.disclaimer {
+			color: var(--muted);
+			font-size: 12px;
+			text-align: center;
+			max-width: 650px;
+			margin: 30px auto 0;
+		}
+
+		.loading {
+			text-align: center;
+			color: var(--muted);
+			padding: 100px 20px;
+		}
+
+		@media (max-width: 600px) {
+			.global-section {
+				padding: 45px 12px;
+			}
+
+			.section-heading h2 {
+				font-size: 27px;
+			}
+
+			.globe-container {
+				border-radius: 8px;
+			}
+		}
 	</style>
 </head>
 
@@ -222,7 +452,6 @@
 	<main>
 
 		<!-- Introduction -->
-
 		<div class="hero">
 			<h1>
 				Hello, I'm <span>Patrick.</span>
@@ -247,7 +476,6 @@
 		</div>
 
 		<!-- Projects -->
-
 		<section id="projects">
 			<h2 class="section-title">Featured Projects</h2>
 
@@ -307,8 +535,97 @@
 			</div>
 		</section>
 
-		<!-- Skills -->
+		<section class="global-section" id="global-reach">
 
+			<div class="section-heading">
+				<h2>Global Reach</h2>
+
+				<p>
+					Exploring the worldwide reach of my software.
+					Highlighted countries represent locations
+					where downloads have been recorded across
+					supported distribution platforms.
+				</p>
+			</div>
+
+			<div class="stats">
+				<div class="stat">
+					<strong id="country-count">30</strong>
+					<span>Countries & Territories Reached</span>
+				</div>
+			</div>
+
+			<div class="globe-container">
+
+				<div class="loading" id="loading">
+					Loading interactive globe...
+				</div>
+
+				<svg id="globe" viewBox="0 0 900 620"
+					aria-label="Interactive globe showing countries with reported software downloads">
+				</svg>
+
+				<div class="tooltip" id="tooltip"></div>
+
+			</div>
+
+			<div class="globe-controls">
+
+				<button id="reset-globe">
+					Reset view
+				</button>
+
+			</div>
+
+			<div class="legend">
+
+				<div class="legend-item">
+					<span class="legend-color" style="background:#398bff"></span>
+					Downloads recorded
+				</div>
+
+				<div class="legend-item">
+					<span class="legend-color" style="background:#343b46"></span>
+					No recorded downloads
+				</div>
+
+			</div>
+
+			<div class="country-info" id="country-info">
+
+				<h3>Explore the globe</h3>
+
+				<p>
+					Hover over a country to see its name.
+					Select a country to see which platforms
+					have reported downloads there.
+				</p>
+
+			</div>
+
+			<h3 style="text-align:center">
+				Countries & Territories Reached
+			</h3>
+
+			<div class="country-list" id="country-list"></div>
+
+			<p class="disclaimer">
+				Country availability is based on reported download
+				activity from participating distribution platforms.
+				This does not represent every download or every
+				distribution channel.
+			</p>
+
+		</section>
+		<!-- <section id="reach">
+			<h2 class="section-title">Global Reach</h2>
+			<p>
+				My applications have been downloaded and used by users around the world, 
+				demonstrating their accessibility and appeal across different platforms and regions.
+			</p>
+		</section> -->
+
+		<!-- Skills -->
 		<section id="skills">
 			<h2 class="section-title">Technologies</h2>
 
@@ -328,7 +645,6 @@
 		</section>
 
 		<!-- About -->
-
 		<section id="about">
 			<h2 class="section-title">About Me</h2>
 
@@ -346,7 +662,6 @@
 		</section>
 
 		<!-- Contact -->
-
 		<section id="contact">
 			<h2 class="section-title">Get in Touch</h2>
 
@@ -376,5 +691,472 @@
 	</footer>
 
 </body>
+
+<!-- D3.js -->
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+
+<!-- TopoJSON -->
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+
+<script>
+
+	// =============================================
+	// DOWNLOAD DATA
+	// =============================================
+
+	// ISO 3166-1 alpha-3 country codes.
+	//
+	// Keep the country lists separate by store.
+	// Add new countries here as download reports arrive.
+
+	const storeDownloads = {
+
+		"Microsoft Store": [
+			"USA", "IRL", "PRT", "ZMB", "PHL",
+			"GBR", "ZWE", "DEU", "LKA", "POL",
+			"PAK", "MYS", "ROU"
+		],
+
+		"Huawei AppGallery": [
+			"SAU", "KAZ", "MNG", "NZL", "MUS",
+			"CAN", "PAK", "RUS", "ZAF", "HUN",
+			"SOM", "DZA", "YEM", "KEN", "GBR",
+			"IDN", "PHL", "OMN", "MEX", "BRA",
+			"POL", "PAN"
+		],
+
+		"Amazon Appstore": [
+			"DEU", "FRA", "JPN"
+		],
+
+		"Snap Store": [
+			"DEU", "IRL", "IND", "MAC", "USA", "PRT"
+		]
+
+	};
+
+
+	// ISO alpha-3 to ISO numeric codes.
+	//
+	// These numeric identifiers match the country IDs
+	// used by the world-atlas TopoJSON dataset.
+
+	const isoNumeric = {
+
+		USA: "840",
+		IRL: "372",
+		PRT: "620",
+		ZMB: "894",
+		PHL: "608",
+		GBR: "826",
+		ZWE: "716",
+		DEU: "276",
+		LKA: "144",
+		POL: "616",
+		PAK: "586",
+		MYS: "458",
+		ROU: "642",
+
+		SAU: "682",
+		KAZ: "398",
+		MNG: "496",
+		NZL: "554",
+		MUS: "480",
+		CAN: "124",
+		RUS: "643",
+		ZAF: "710",
+		HUN: "348",
+		SOM: "706",
+		DZA: "012",
+		YEM: "887",
+		KEN: "404",
+		IDN: "360",
+		OMN: "512",
+		PAN: "591",
+		MEX: "484",
+		BRA: "076",
+
+		FRA: "250",
+		JPN: "392",
+		IND: "356",
+		MAC: "446"
+
+	};
+
+
+	// Generate a unique collection of countries.
+
+	const downloadCountries = new Set(
+		Object.values(storeDownloads).flat()
+	);
+
+
+	// Convert ISO alpha-3 codes to numeric codes.
+
+	const downloadCountryIds = new Set(
+		[...downloadCountries].map(code => isoNumeric[code])
+	);
+
+
+	// Country membership by platform.
+
+	function getStoresForCountry(code) {
+
+		return Object.entries(storeDownloads)
+			.filter(([store, countries]) =>
+				countries.includes(code)
+			)
+			.map(([store]) => store);
+
+	}
+
+
+	// Update country count.
+
+	document.getElementById("country-count")
+		.textContent = downloadCountries.size;
+
+
+	// =============================================
+	// GLOBE CONFIGURATION
+	// =============================================
+
+	const width = 900;
+	const height = 620;
+
+	const svg = d3.select("#globe");
+
+	const projection = d3.geoOrthographic()
+		.scale(255)
+		.translate([width / 2, height / 2])
+		.clipAngle(90);
+
+	const path = d3.geoPath()
+		.projection(projection);
+
+	const graticule = d3.geoGraticule();
+
+	const tooltip = document.getElementById("tooltip");
+
+	const countryInfo = document.getElementById("country-info");
+
+	let countryFeatures = [];
+	let selectedCountry = null;
+
+	let isDragging = false;
+	let rotationSpeed = 0.012;
+	let previousElapsed = 0;
+
+
+	// =============================================
+	// SVG ELEMENTS
+	// =============================================
+
+	const globeGroup = svg.append("g");
+
+	const sphere = globeGroup.append("path")
+		.datum({ type: "Sphere" })
+		.attr("class", "sphere");
+
+	const grid = globeGroup.append("path")
+		.datum(graticule())
+		.attr("class", "graticule");
+
+	const countriesGroup = globeGroup.append("g");
+
+
+	// =============================================
+	// DRAW GLOBE
+	// =============================================
+
+	function drawGlobe() {
+
+		sphere.attr("d", path);
+
+		grid.attr("d", path);
+
+		countriesGroup.selectAll("path")
+			.attr("d", path);
+
+	}
+
+	const rotationTimer = d3.timer((elapsed) => {
+
+		const delta = elapsed - previousElapsed;
+		previousElapsed = elapsed;
+
+		// Don't rotate while the user is interacting.
+		if (isDragging || document.hidden) {
+			return;
+		}
+
+		const rotation = projection.rotate();
+
+		rotation[0] += rotationSpeed * delta;
+
+		projection.rotate(rotation);
+
+		drawGlobe();
+
+	});
+
+	// =============================================
+	// COUNTRY INFORMATION
+	// =============================================
+
+	function countryCode(feature) {
+
+		return String(feature.id).padStart(3, "0");
+
+	}
+
+
+	function selectCountry(feature) {
+
+		selectedCountry = feature;
+
+		const code = Object.keys(isoNumeric)
+			.find(key => isoNumeric[key] === countryCode(feature));
+
+		const name = feature.properties.name;
+
+		countriesGroup.selectAll("path")
+			.classed("selected", d => d === feature);
+
+		if (code && downloadCountries.has(code)) {
+
+			const stores = getStoresForCountry(code);
+
+			countryInfo.innerHTML = `
+            <h3>${name}</h3>
+            <p>
+                Downloads have been recorded in this country.
+            </p>
+            <p style="margin-top:12px">
+                <strong>Reporting platforms:</strong>
+                ${stores.join(", ")}
+            </p>
+        `;
+
+		} else {
+
+			countryInfo.innerHTML = `
+            <h3>${name}</h3>
+            <p>
+                No downloads have been recorded in this
+                country in the currently tracked store data.
+            </p>
+        `;
+
+		}
+
+	}
+
+
+	// =============================================
+	// TOOLTIP
+	// =============================================
+
+	function showTooltip(event, feature) {
+
+		const name = feature.properties.name;
+
+		const code = countryCode(feature);
+
+		const hasDownloads = downloadCountryIds.has(code);
+
+		tooltip.textContent = hasDownloads
+			? `${name} • Downloads recorded`
+			: name;
+
+		tooltip.style.display = "block";
+
+		const container = document.querySelector(".globe-container");
+
+		const bounds = container.getBoundingClientRect();
+
+		tooltip.style.left =
+			`${event.clientX - bounds.left + 12}px`;
+
+		tooltip.style.top =
+			`${event.clientY - bounds.top + 12}px`;
+
+	}
+
+
+	function hideTooltip() {
+
+		tooltip.style.display = "none";
+
+	}
+
+
+	// =============================================
+	// COUNTRY LIST
+	// =============================================
+
+	function buildCountryList() {
+
+		const list = document.getElementById("country-list");
+
+		const reached = countryFeatures
+			.filter(feature =>
+				downloadCountryIds.has(countryCode(feature))
+			)
+			.map(feature => feature.properties.name)
+			.sort((a, b) => a.localeCompare(b));
+
+		list.innerHTML = "";
+
+		reached.forEach(name => {
+
+			const tag = document.createElement("span");
+
+			tag.className = "country-tag";
+
+			tag.textContent = name;
+
+			list.appendChild(tag);
+
+		});
+
+	}
+
+
+	// =============================================
+	// LOAD WORLD MAP DATA
+	// =============================================
+
+	async function initialiseGlobe() {
+
+		try {
+
+			const world = await d3.json(
+				"https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json"
+			);
+
+			countryFeatures = topojson.feature(
+				world,
+				world.objects.countries
+			).features;
+
+			countriesGroup.selectAll("path")
+				.data(countryFeatures)
+				.join("path")
+				.attr("class", feature => {
+
+					const id = countryCode(feature);
+
+					return downloadCountryIds.has(id)
+						? "country has-download"
+						: "country";
+
+				})
+				.attr("d", path)
+				.on("mousemove", function (event, feature) {
+
+					showTooltip(event, feature);
+
+				})
+				.on("mouseleave", hideTooltip)
+				.on("click", function (event, feature) {
+
+					event.stopPropagation();
+
+					selectCountry(feature);
+
+				});
+
+			drawGlobe();
+
+			buildCountryList();
+
+			document.getElementById("loading").style.display = "none";
+
+		} catch (error) {
+
+			console.error("Failed to load globe:", error);
+
+			document.getElementById("loading").textContent =
+				"Unable to load the globe. Please check your internet connection.";
+
+		}
+
+	}
+
+
+	// =============================================
+	// ROTATE GLOBE WITH MOUSE DRAG
+	// =============================================
+
+	const drag = d3.drag()
+
+		.on("start", function () {
+			isDragging = true;
+		})
+
+		.on("drag", function (event) {
+
+			const rotation = projection.rotate();
+
+			projection.rotate([
+
+				rotation[0] + event.dx * 0.5,
+
+				Math.max(
+					-85,
+					Math.min(85, rotation[1] - event.dy * 0.5)
+				),
+
+				rotation[2]
+
+			]);
+
+			drawGlobe();
+
+		})
+
+		.on("end", function () {
+			isDragging = false;
+		});
+
+	svg.call(drag);
+
+
+	// =============================================
+	// RESET GLOBE
+	// =============================================
+
+	document.getElementById("reset-globe")
+		.addEventListener("click", function () {
+
+			projection.rotate([0, 0, 0]);
+
+			selectedCountry = null;
+
+			countriesGroup.selectAll("path")
+				.classed("selected", false);
+
+			countryInfo.innerHTML = `
+            <h3>Explore the globe</h3>
+            <p>
+                Hover over a country to see its name.
+                Select a country to see which platforms
+                have reported downloads there.
+            </p>
+        `;
+
+			drawGlobe();
+
+		});
+
+
+	// =============================================
+	// START
+	// =============================================
+
+	initialiseGlobe();
+
+</script>
 
 </html>
