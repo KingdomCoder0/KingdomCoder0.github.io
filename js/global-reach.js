@@ -16,10 +16,10 @@
     const downloadCountries = new Set(Object.values(storeDownloads).flat());
 
     const storeColors = {
-        "Microsoft Store": "#398BFF",
-        "Huawei AppGallery": "#E84C5B",
-        "Amazon Appstore": "#F5A623",
-        "Snap Store": "#39B98A"
+        "Microsoft Store": "#00A4EF",
+        "Huawei AppGallery": "#CF0A2C",
+        "Amazon Appstore": "#FF9900",
+        "Snap Store": "#E95420"
     };
 
     const multipleStoresColor = "#A78BFA";
