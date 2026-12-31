@@ -13,7 +13,7 @@ window.GLOBAL_REACH_DATA = {
             "SOM", "DZA", "YEM", "KEN", "GBR",
             "IDN", "PHL", "OMN", "MEX", "BRA",
             "POL", "PAN", "QAT", "ETH", "ESP",
-            "SRB", "AZE",
+            "SRB", "AZE", "IRQ",
         ],
 
         "Amazon Appstore": [
@@ -68,5 +68,6 @@ window.GLOBAL_REACH_DATA = {
         ESP: "Spain",
         SRB: "Serbia",
         AZE: "Azerbaijan",
+        IRQ: "Iraq",
     }
 };
