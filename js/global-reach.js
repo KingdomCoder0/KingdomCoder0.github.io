@@ -22,7 +22,7 @@
         "Snap Store": "#E95420"
     };
 
-    const multipleStoresColor = "#A78BFA";
+    const multipleStoresColor = "#064210";
     const noDownloadsColor = "#343B46";
 
     const numericToAlpha3 = new Map(

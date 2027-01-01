@@ -4,7 +4,7 @@ window.GLOBAL_REACH_DATA = {
         "Microsoft Store": [
             "USA", "IRL", "PRT", "ZMB", "PHL",
             "GBR", "ZWE", "DEU", "LKA", "POL",
-            "PAK", "MYS", "ROU",
+            "PAK", "MYS", "ROU", "ATA",
         ],
 
         "Huawei AppGallery": [
@@ -13,7 +13,7 @@ window.GLOBAL_REACH_DATA = {
             "SOM", "DZA", "YEM", "KEN", "GBR",
             "IDN", "PHL", "OMN", "MEX", "BRA",
             "POL", "PAN", "QAT", "ETH", "ESP",
-            "SRB", "AZE", "IRQ",
+            "SRB", "AZE", "IRQ", "EGY",
         ],
 
         "Amazon Appstore": [
